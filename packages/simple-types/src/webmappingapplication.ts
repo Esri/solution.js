@@ -691,7 +691,7 @@ export function _templatizeParentByURL(
     clone = obj.map((c) => {
       return _templatizeParentByURL(c, ds, templatizeKeys);
     });
-  } else if (typeof obj === "object") {
+  } else if (obj !== null && typeof obj === "object") {
     for (const i in obj) {
       if (obj[i] != null && typeof obj[i] === "object") {
         clone[i] = _templatizeParentByURL(obj[i], ds, templatizeKeys);
@@ -731,7 +731,7 @@ export function _templatizeParentByWebMapLayerId(
     clone = obj.map((c) => {
       return _templatizeParentByWebMapLayerId(c, ds, id, templatizeKeys);
     });
-  } else if (typeof obj === "object") {
+  } else if (obj !== null && typeof obj === "object") {
     for (const i in obj) {
       if (obj[i] !== null) {
         // In some web application templates they store a stringified version of an object that can
