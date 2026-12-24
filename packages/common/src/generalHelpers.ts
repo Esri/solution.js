@@ -333,15 +333,15 @@ export function saveBlobAsFile(filename: string, blob: Blob): Promise<void> {
  * ```
  */
 export function cloneObject(obj: { [index: string]: any }): any {
-  let clone: { [index: string]: any } = {};
   // first check array
   if (Array.isArray(obj)) {
-    clone = obj.map(cloneObject);
-  } else if (typeof obj === "object") {
+    return obj.map(cloneObject);
+  } else if (obj !== null && typeof obj === "object") {
     if (obj instanceof File) {
       const fileOptions = obj.type ? { type: obj.type } : undefined;
-      clone = new File([obj], obj.name, fileOptions);
+      return new File([obj], obj.name, fileOptions);
     } else {
+      const clone: { [index: string]: any } = {};
       for (const i in obj) {
         if (obj[i] != null && typeof obj[i] === "object") {
           clone[i] = cloneObject(obj[i]);
@@ -349,11 +349,11 @@ export function cloneObject(obj: { [index: string]: any }): any {
           clone[i] = obj[i];
         }
       }
+      return clone;
     }
   } else {
-    clone = obj;
+    return obj;
   }
-  return clone;
 }
 
 /**

@@ -215,6 +215,11 @@ describe("Module `generalHelpers`: common utility functions shared across packag
       });
     });
 
+    it("preserves null inputs and null elements inside arrays", () => {
+      expect(generalHelpers.cloneObject(null as any)).toBeNull();
+      expect(generalHelpers.cloneObject([1, null, "a", null] as any)).toEqual([1, null, "a", null]);
+    });
+
     it("can clone a deep object with an array", () => {
       const obj = {
         color: "red",
